@@ -1,0 +1,197 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spice Delight Restaurant</title>
+
+    <!-- ================= EXTERNAL CSS ================= -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- ================= INTERNAL CSS ================= -->
+    <style>
+        /* INTERNAL CSS */
+        .special {
+            color: darkred;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        #welcome {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        form {
+            width: 50%;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+    <h1 style="color: white;">Veda's Restaurant</h1> 
+    <!-- INLINE CSS -->
+
+    <p class="tagline">Taste the Best Indian Cuisine</p>
+</header>
+
+<!-- ================= NAVIGATION ================= -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ================= HOME SECTION ================= -->
+<section id="home">
+
+    <h2>Welcome</h2>
+
+    <div id="welcome">
+        <p>
+            Welcome to <span class="special">Veda's Restaurant</span>.
+            We serve delicious food with love.
+        </p>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092"
+         alt="Restaurant Food"
+         width="400"
+         style="border: 3px solid brown;">
+    <!-- INLINE CSS -->
+
+</section>
+
+<!-- ================= MENU SECTION ================= -->
+<section id="menu">
+
+    <h2>Our Menu</h2>
+
+    <!-- LIST -->
+    <ul>
+        <li>Chole Bhature</li>
+        <li>Paneer Tikka</li>
+        <li>Pav Bhaji</li>
+        <li>Masala Dosa</li>
+    </ul>
+
+    <!-- TABLE -->
+    <h3>Price List</h3>
+
+    <table>
+        <tr>
+            <th>Dish</th>
+            <th>Price</th>
+        </tr>
+
+        <tr>
+            <td>Chole Bhature</td>
+            <td>₹250</td>
+        </tr>
+
+        <tr>
+            <td>Pav Bhaji</td>
+            <td>₹200</td>
+        </tr>
+
+        <tr>
+            <td>Paneer Tikka</td>
+            <td>₹180</td>
+        </tr>
+    </table>
+
+</section>
+
+<!-- ================= ABOUT SECTION ================= -->
+<section id="about">
+
+    <h2>About Us</h2>
+
+    <p>
+        We are serving customers since 2010 with
+        high-quality food and service.
+    </p>
+
+    <!-- TEXT LINK -->
+    <a href="https://www.google.com" target="_blank">
+        Visit Google
+    </a>
+
+    <br><br>
+
+    <!-- IMAGE LINK -->
+    <a href="https://www.zomato.com" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"
+             width="50"
+             alt="Order Online">
+    </a>
+
+</section>
+
+<!-- ================= FRAMES (IFRAME) ================= -->
+<section>
+
+    <h2>Location</h2>
+
+    <iframe 
+        src="https://maps.google.com/maps?q=mumbai&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        width="80%"
+        height="300">
+    </iframe>
+
+</section>
+
+<!-- ================= CONTACT FORM ================= -->
+<section id="contact">
+
+    <h2>Contact Us</h2>
+
+    <form>
+
+        <label>Name:</label><br>
+        <input type="text" required><br><br>
+
+        <label>Email:</label><br>
+        <input type="email" required><br><br>
+
+        <label>Message:</label><br>
+        <textarea rows="4"></textarea><br><br>
+
+        <input type="submit" value="Send"
+               style="background-color: green; color: white;">
+        <!-- INLINE CSS -->
+
+    </form>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+
+    <p>
+        &copy; 2026 Veda's Restaurant |
+        Designed by Veda
+    </p>
+
+</footer>
+
+</body>
+</html>

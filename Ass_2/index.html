@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Calculator</title>
+
+    <!-- ================= INTERNAL CSS ================= -->
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 30px;
+        }
+
+        /* Calculator Box */
+        .calculator {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            margin: 40px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        /* Display */
+        #display {
+            width: 95%;
+            height: 40px;
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 15px;
+            padding: 5px;
+        }
+
+        /* Buttons */
+        .btn {
+            width: 60px;
+            height: 40px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .operator {
+            background-color: orange;
+            color: white;
+        }
+
+        .clear {
+            background-color: red;
+            color: white;
+        }
+
+        .equal {
+            background-color: green;
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>Simple Calculator</h1>
+
+<!-- ================= CALCULATOR UI ================= -->
+
+<div class="calculator">
+
+    <!-- Display -->
+    <input type="text" id="display" readonly>
+
+    <br>
+
+    <!-- Numbers -->
+    <button class="btn" onclick="addValue('7')">7</button>
+    <button class="btn" onclick="addValue('8')">8</button>
+    <button class="btn" onclick="addValue('9')">9</button>
+    <button class="btn operator" onclick="addValue('/')">/</button>
+
+    <br>
+
+    <button class="btn" onclick="addValue('4')">4</button>
+    <button class="btn" onclick="addValue('5')">5</button>
+    <button class="btn" onclick="addValue('6')">6</button>
+    <button class="btn operator" onclick="addValue('*')">*</button>
+
+    <br>
+
+    <button class="btn" onclick="addValue('1')">1</button>
+    <button class="btn" onclick="addValue('2')">2</button>
+    <button class="btn" onclick="addValue('3')">3</button>
+    <button class="btn operator" onclick="addValue('-')">-</button>
+
+    <br>
+
+    <button class="btn" onclick="addValue('0')">0</button>
+    <button class="btn" onclick="addValue('.')">.</button>
+    <button class="btn equal" onclick="calculate()">=</button>
+    <button class="btn operator" onclick="addValue('+')">+</button>
+
+    <br><br>
+
+    <!-- Extra Buttons -->
+    <button class="btn" onclick="square()">x²</button>
+    <button class="btn clear" onclick="clearDisplay()">C</button>
+    <button class="btn" onclick="takeInput()">Prompt</button>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+
+    /* Add value to display */
+    function addValue(value) {
+        document.getElementById("display").value += value;
+    }
+
+
+    /* Clear display */
+    function clearDisplay() {
+        document.getElementById("display").value = "";
+    }
+
+
+    /* Calculate result */
+    function calculate() {
+
+        let exp = document.getElementById("display").value;
+
+        /* Validation */
+        if (exp === "") {
+            alert("Please enter some value!");
+            return;
+        }
+
+        try {
+
+            let result = eval(exp);
+
+            if (result === Infinity) {
+                alert("Division by zero is not allowed!");
+                clearDisplay();
+                return;
+            }
+
+            document.getElementById("display").value = result;
+
+        }
+        catch (error) {
+
+            alert("Invalid Expression!");
+            clearDisplay();
+
+        }
+    }
+
+
+    /* Square of number */
+    function square() {
+
+        let val = document.getElementById("display").value;
+
+        if (val === "") {
+            alert("Enter a number first!");
+            return;
+        }
+
+        if (isNaN(val)) {
+            alert("Invalid number!");
+            clearDisplay();
+            return;
+        }
+
+        let result = val * val;
+
+        document.getElementById("display").value = result;
+    }
+
+
+    /* Prompt Input */
+    function takeInput() {
+
+        let num = prompt("Enter a number:");
+
+        /* Validation */
+        if (num === null) {
+            alert("Input cancelled!");
+            return;
+        }
+
+        if (num === "" || isNaN(num)) {
+            alert("Please enter a valid number!");
+            return;
+        }
+
+        document.getElementById("display").value = num;
+    }
+
+
+    /* Welcome Alert */
+    window.onload = function () {
+        alert("Welcome to Simple Calculator!");
+    }
+
+</script>
+
+</body>
+</html>
